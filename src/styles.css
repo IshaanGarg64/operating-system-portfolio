@@ -226,5 +226,4 @@
 
 @media (prefers-reduced-motion: reduce) {
   .animate-os-window-in { animation: none; }
-  }
 }
