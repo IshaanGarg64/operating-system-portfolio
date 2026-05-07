@@ -95,6 +95,24 @@
   --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
   --sidebar-border: oklch(0.929 0.013 255.508);
   --sidebar-ring: oklch(0.704 0.04 256.788);
+
+  /* macOS-style surfaces */
+  --os-window: oklch(0.99 0.003 250 / 0.78);
+  --os-window-solid: oklch(0.99 0.003 250);
+  --os-chrome: oklch(0.95 0.005 250 / 0.65);
+  --os-titlebar: oklch(0.93 0.006 250 / 0.7);
+  --os-border: oklch(0.85 0.01 250 / 0.6);
+  --os-divider: oklch(0.88 0.008 250 / 0.5);
+  --os-shadow: 0 30px 60px -20px oklch(0.2 0.04 264 / 0.35), 0 12px 24px -10px oklch(0.2 0.04 264 / 0.2), 0 0 0 0.5px oklch(0.2 0.04 264 / 0.15);
+  --os-accent: oklch(0.62 0.18 255);
+  --os-accent-foreground: oklch(0.99 0.003 250);
+  --os-traffic-close: oklch(0.7 0.2 25);
+  --os-traffic-min: oklch(0.82 0.16 85);
+  --os-traffic-max: oklch(0.72 0.18 145);
+  --os-wallpaper: radial-gradient(ellipse at 20% 0%, oklch(0.78 0.13 290) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 10%, oklch(0.78 0.13 30) 0%, transparent 55%),
+    radial-gradient(ellipse at 50% 100%, oklch(0.7 0.16 250) 0%, transparent 60%),
+    linear-gradient(180deg, oklch(0.55 0.16 270) 0%, oklch(0.45 0.18 240) 100%);
 }
 
 .dark {
@@ -130,6 +148,20 @@
   --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.551 0.027 264.364);
+
+  --os-window: oklch(0.22 0.02 264 / 0.7);
+  --os-window-solid: oklch(0.18 0.02 264);
+  --os-chrome: oklch(0.16 0.02 264 / 0.6);
+  --os-titlebar: oklch(0.2 0.025 264 / 0.7);
+  --os-border: oklch(0.4 0.02 264 / 0.5);
+  --os-divider: oklch(0.3 0.02 264 / 0.6);
+  --os-shadow: 0 30px 60px -20px oklch(0 0 0 / 0.6), 0 12px 24px -10px oklch(0 0 0 / 0.4), 0 0 0 0.5px oklch(1 0 0 / 0.08);
+  --os-accent: oklch(0.7 0.18 255);
+  --os-accent-foreground: oklch(0.15 0.02 264);
+  --os-wallpaper: radial-gradient(ellipse at 20% 0%, oklch(0.35 0.15 290) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 10%, oklch(0.35 0.15 20) 0%, transparent 55%),
+    radial-gradient(ellipse at 50% 100%, oklch(0.3 0.16 250) 0%, transparent 60%),
+    linear-gradient(180deg, oklch(0.18 0.06 270) 0%, oklch(0.12 0.05 240) 100%);
 }
 
 @layer base {
@@ -140,5 +172,58 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Inter, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
   }
+
+  .font-mono-os {
+    font-family: "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+
+  .os-glass {
+    background-color: var(--os-window);
+    backdrop-filter: blur(40px) saturate(180%);
+    -webkit-backdrop-filter: blur(40px) saturate(180%);
+    border: 1px solid var(--os-border);
+  }
+  .os-chrome {
+    background-color: var(--os-chrome);
+    backdrop-filter: blur(30px) saturate(180%);
+    -webkit-backdrop-filter: blur(30px) saturate(180%);
+  }
+  .os-titlebar {
+    background-color: var(--os-titlebar);
+    backdrop-filter: blur(30px) saturate(180%);
+    -webkit-backdrop-filter: blur(30px) saturate(180%);
+  }
+  .os-shadow { box-shadow: var(--os-shadow); }
+  .os-wallpaper { background: var(--os-wallpaper); background-size: cover; }
+
+  /* Hide scrollbars in OS windows */
+  .os-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
+  .os-scroll::-webkit-scrollbar-thumb { background: oklch(0.5 0.02 264 / 0.4); border-radius: 4px; }
+  .os-scroll::-webkit-scrollbar-track { background: transparent; }
+}
+
+@keyframes os-window-in {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes os-genie-out {
+  to { opacity: 0; transform: scale(0.2) translateY(60vh); }
+}
+@keyframes os-boot-progress {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+@keyframes os-cursor-blink {
+  0%, 50% { opacity: 1; }
+  50.01%, 100% { opacity: 0; }
+}
+.animate-os-window-in { animation: os-window-in 0.22s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.animate-os-cursor { animation: os-cursor-blink 1.05s steps(1) infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-os-window-in { animation: none; }
 }
